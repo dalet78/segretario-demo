@@ -337,6 +337,142 @@ html{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 .write .helper{margin-bottom:10px}
 }
 @media(max-width:370px){.helper .hint{display:none}}
+.profile{display:flex;align-items:center;gap:12px;color:var(--ink);text-align:left;max-width:100%;padding:6px 8px;min-height:44px;border-radius:12px}
+.profile .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile small{display:block;color:var(--soft);font-weight:400}
+.railFooter .profile{width:100%;margin-bottom:6px}
+.avatar,.folderIcon{display:grid;place-items:center;flex:none;background:#eee9ff;color:#6242c8;border-radius:50%;width:44px;height:44px;font-size:15px;font-weight:660;letter-spacing:-.03em}
+.avatar.c2,.stage.closed{background:#e6f6f0;color:#196c50}
+.avatar.c3,.stage.wait{background:#fff1db;color:#925617}
+.avatar.c0{background:#e5f1ff;color:#235c9f}
+.profile .avatar{width:36px;height:36px;font-size:14px}
+.folderIcon{border-radius:13px}
+.folderIcon .icon{width:23px;height:23px}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:20px}
+.record{display:block;text-align:left;padding:21px;font-weight:400;overflow-wrap:anywhere}
+.record .row,.pick .row{min-width:0}
+.record .avatar{height:49px;width:49px;font-size:16px}
+.record strong,.pick strong,.entry strong{display:block;letter-spacing:-.02em;font-weight:640;line-height:1.33;font-size:16px}
+.record small,.pick small,.entry small{font-size:13px;display:block;color:var(--soft);margin-top:3px;font-weight:450}
+.record .line{padding-top:16px;margin-top:17px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.line .icon,.smallIcon{width:16px;height:16px}
+.record .line .row{gap:6px}
+.stage{font-size:12px;font-weight:600;padding:5px 9px;white-space:nowrap}
+.stage.active{color:#3a54a4;background:#edf2ff}
+.detailTop{padding:20px 0 14px}
+.detailTop .link{min-height:44px}
+.detailHero{padding:25px;gap:18px;background:linear-gradient(120deg,#f2efff,#fff 77%);margin-bottom:var(--gap);overflow-wrap:anywhere}
+.detailHero .avatar,.detailHero .folderIcon{width:62px;height:62px;border-radius:19px;font-size:20px}
+.detailHero h1{font-size:28px;margin:4px 0}
+.detailHero .subtitle{margin-top:4px;color:var(--soft)}
+.detailHero .tag{margin-bottom:6px}
+.detailGrid{display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.32fr);align-items:start;gap:var(--gap)}
+.detailGrid .heading{padding-block:18px 10px}
+.detailGrid .heading h2{font-size:18px}
+.detailGrid .heading .link{font-size:13px}
+.roster{padding:0 20px 10px}
+.entry,.pick{display:flex;align-items:center;width:100%;text-align:left;font-weight:450;gap:12px;min-height:58px;padding:14px 0;overflow-wrap:anywhere}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry strong,.pick strong{font-size:15px}
+.entry .icon:not(.chev){color:var(--purple)}
+.entry .folderIcon,.entry .avatar,.pick .folderIcon{width:38px;height:38px}
+.peopleInfo{padding:8px 22px 19px;display:grid;gap:12px}
+.peopleInfo .row{font-size:14px;overflow-wrap:anywhere}
+.peopleInfo .icon{width:17px;height:17px;color:var(--purple)}
+.entry p{font-size:14px;white-space:pre-line}
+.subnote{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 22px 18px;color:var(--soft)}
+.choices{display:grid;gap:9px;max-height:45dvh;overflow:auto;padding:3px}
+.pick{border:1px solid var(--line);padding:13px 12px;border-radius:14px;background:white}
+.pick.suggested{background:#f7f5ff;border-color:#c1b4ff}
+.pick.suggested small{color:#5c44aa}
+.pick:focus-visible{outline-offset:-3px}
+.linkActions{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.linkActions button{min-height:43px}
+#linker .search{margin-bottom:11px}
+#linker .hint{margin-bottom:12px}
+#linker .dialogHead{padding-bottom:9px}
+#linker .dialogHead h2{font-size:21px}
+#linker .crumb{margin-bottom:6px;min-height:40px;overflow-wrap:anywhere;text-align:left}
+.association{padding:11px 13px;border:1px solid #e2dbfa;background:#f8f7ff;border-radius:13px;color:#493496;font-size:14px;width:100%;text-align:left;min-height:53px;overflow-wrap:anywhere}
+.association small{display:block;font-size:12px;font-weight:430;margin-top:2px;color:#676084}
+.association .avatar{width:33px;height:33px;font-size:12px}
+.taskMain{flex:1;min-width:0}
+.taskMain .taskbody{width:100%}
+.taskMain:has(.taskRef) .taskbody{min-height:0;padding-bottom:0}
+.taskRef{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;color:#5f4db2;font-size:12px;min-height:32px;margin:0 0 5px;font-weight:500;text-align:left}
+.taskRef:hover span{text-decoration:underline}
+.upcoming .taskRef{margin-left:59px;max-width:calc(100% - 59px)}
+.taskRef span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.taskRef .icon{width:14px;height:14px}
+.chatTasks .taskRef{min-height:28px}
+.toast button{white-space:nowrap}
+#linkTitle{outline:none;overflow-wrap:anywhere}
+.dialogBody .grow{overflow-wrap:anywhere}
+.pick .phoneLine{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.pick .grow>small{margin:1px 0}
+.pick .grow>strong{overflow-wrap:anywhere}
+.taskSummary{font-size:14px;font-weight:550;line-height:1.5;color:#50428f;background:#f4f1ff;padding:11px 13px;border-radius:12px;margin-bottom:12px;overflow-wrap:anywhere}
+.taskSummary small{display:block;font-size:12px;font-weight:400;color:var(--soft);margin-top:2px}
+.recordForm .row{overflow-wrap:anywhere}
+.detailTop .link{font-size:13px}
+.recordForm .field{margin-top:4px}
+.recordForm .formgrid{gap:12px}
+#editForm .formgrid{gap:11px}
+#editForm .actions{margin-top:14px}
+.recordForm textarea.field,#editForm [name=notes]{min-height:62px}
+#editForm .hint{margin-bottom:9px}
+.marioPrompt{background:#eee9ff;color:#5738c4;border-color:#ded7ff}
+.marioPrompt .icon{width:17px;height:17px}
+@media(hover:hover){
+.record:hover,.pick:hover,.association:hover{background:#fbfaff;border-color:#b4a7f7;box-shadow:0 4px 12px #42209a09}
+.profile:hover{background:#f6f4ff}
+button.entry:hover strong{color:var(--purple)}
+}
+@media(max-width:1020px){
+.top .profile{padding:0;justify-content:center;min-width:38px}
+.top .profile .grow,.top .profile>.icon{display:none}
+.top .profile .avatar{width:36px;height:36px}
+.top>.row:last-child{gap:7px}
+.bottom button{min-width:0}
+.detailTop{padding-top:0}
+.detailGrid{grid-template-columns:minmax(255px,.85fr) minmax(0,1.15fr)}
+}
+@media(max-width:760px){
+.detailGrid{display:flex;flex-direction:column;align-items:stretch}
+.detailGrid .stack{display:contents}
+.caseGrid .stack:first-child>section:last-child{order:2}
+.caseGrid .stack:last-child>section:last-child{order:3}
+.detailHero{padding:18px;gap:12px}
+.detailHero h1{font-size:23px}
+.detailHero .avatar,.detailHero .folderIcon{width:48px;height:48px;font-size:16px}
+.detailHero>.btn{width:100%}
+.detailTop{padding-bottom:7px}
+.detailTop .btn{min-height:40px;font-size:13px}
+.roster{padding-inline:15px}
+.peopleInfo{padding-inline:16px}
+}
+@media(max-width:520px){
+.top .btn{width:42px;padding:0}
+.top .btn span{display:none}
+.top .btn .icon{width:23px;height:23px}
+.directory{margin-top:13px;gap:11px}
+.record{padding:15px}
+.record .line{margin-top:12px;padding-top:11px}
+.bottom button{font-size:11px}
+.detailHero .subtitle{font-size:14px}
+.entry,.pick{gap:9px}
+.detailGrid .heading{padding-top:13px}
+.entry .stage{font-size:11px;padding:4px 6px}
+}
+@media(max-width:365px){
+.top .brand{font-size:15px}
+.top .tag{padding:3px 5px}
+.top .row{gap:5px}
+.bottom button{font-size:10px}
+.assistantBox .quick{font-size:11px;padding-inline:7px}
+.linkActions .btn{padding:0 10px;font-size:13px}
+.detailTop .btn{padding:0 10px;font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -367,6 +503,11 @@ html{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.2"/></symbol>
 <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.6"/><path d="M2 20c0-4 2.6-6 7-6s7 2 7 6m-.5-16a3.5 3.5 0 0 1 0 7m2 3q4.5.8 4.5 6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 7q0-3 3-3h4l3 3h7q3 0 3 3v7q0 3-3 3H5q-3 0-3-3ZM2 10h20"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="m6 3 3 5-2 3q2 4 6 6l3-2 5 3v2q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5c0-1.5-1-2-3-2H6C4 3 3 4 3 6v8q0 2 2 2"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><path d="M4 5q0-2 2-2h12q2 0 2 2v10l-6 6H6q-2 0-2-2ZM14 21v-6h6M8 8h8m-8 4h5"/></symbol>
@@ -405,6 +546,7 @@ html{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 <div id="app"></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <dialog id="review" aria-labelledby="reviewTitle"></dialog>
+<dialog id="linker" aria-labelledby="linkTitle"></dialog>
 <div aria-live="polite" role="status" class="toast" id="toast"></div>
 <script>
 (()=>{
@@ -422,9 +564,36 @@ const fullDate=s=>cap(fmt(s,{weekday:'long',day:'numeric',month:'long'}));
 const shortDate=s=>s===today?'Oggi':s===shift(1)?'Domani':s===shift(-1)?'Ieri':cap(fmt(s,{day:'numeric',month:'short',...(s.slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{})}));
 let today=iso(new Date());
 const modes={chat:['bubble','Chat'],agenda:['calendar','Agenda'],hybrid:['hybrid','Ibrida']};
-const pages={home:['sun','Oggi'],tasks:['list','Attività'],assistant:['magic','Assistente'],settings:['settings','Impostazioni']};
+const pages={home:['sun','Oggi'],clients:['people','Clienti'],cases:['folder','Pratiche'],tasks:['list','Attività'],assistant:['magic','Assistente'],settings:['settings','Impostazioni']};
 const filters={all:'Tutte',open:'Da fare',late:'In ritardo',upcoming:'In arrivo',high:'Priorità alta',done:'Completate',cancel:'Annullate'};
-const initial=()=>({name:'David',mode:'hybrid',next:9,tasks:[
+const stages={active:'In corso',wait:'In attesa',closed:'Chiusa'};
+const sampleWork=()=>({
+  clients:[
+    ['Mario Rossi','Rossi Impianti','Via del Sole 12, Roma'],
+    ['Mario Bianchi','','Via dei Gelsi 7, Roma'],
+    ['Mario Verdi','Studio Verdi','Via delle Arti 4, Frascati'],
+    ['Marta Costa','','Via Verdi 8, Roma'],
+    ['Giulia Riva','Studio Riva','Piazza del Parco 6, Roma']
+  ].map(([name,company,address],i)=>({id:i+1,name,company,address,phone:`+39 000 000 000${i+1}`,email:name.toLowerCase().replace(' ','.')+'@example.invalid'})),
+  cases:[
+    [1,'Ristrutturazione bagno','wait',2,'Preventivo inviato. In attesa della conferma dei materiali.'],
+    [1,'Manutenzione annuale','active',9,'Concordare una data per la verifica degli impianti.'],
+    [2,'Sostituzione caldaia','active',5,'Verificare le misure prima di procedere.'],
+    [3,'Illuminazione studio','closed',-8,'Lavori consegnati e saldo ricevuto.'],
+    [4,'Rinnovo cucina','active',3,'Sopralluogo e scelta delle finiture.'],
+    [5,'Allestimento ufficio','wait',7,'Attesa dei campioni per la sala riunioni.']
+  ].map(([clientId,title,status,offset,notes],i)=>({id:i+1,clientId,title,status,due:shift(offset),notes,contact:''})),
+  entries:[
+    [1,'Preventivo','Preventivo n. 24 · € 3.200','Fornitura e posa dei rivestimenti, sanitari e rubinetteria. Valido per 30 giorni.',-3],
+    [1,'Email','Preventivo inviato','Mario ha chiesto di essere ricontattato dopo aver confrontato le finiture.',-2],
+    [2,'Telefonata','Disponibilità al mattino','Il referente preferisce un appuntamento prima delle 12.',-4],
+    [3,'Documento','Misure del locale','Larghezza disponibile 95 cm. Verificare sul posto.',-2],
+    [4,'Documento','Verbale di consegna','Consegna completata con il referente dello studio.',-8],
+    [5,'Telefonata','Appuntamento confermato','Marta sarà presente al sopralluogo.',-1],
+    [6,'Email','Campioni richiesti','Giulia ha scelto due finiture da confrontare.',-3]
+  ].map(([caseId,type,title,body,offset],i)=>({id:i+1,caseId,type,title,body,date:shift(offset)}))
+});
+const initial=()=>({name:'David',mode:'hybrid',next:9,...sampleWork(),tasks:[
   ['Inviare il preventivo a Marta',-1,'16:00',true,'Includere trasporto e montaggio.'],
   ['Chiamare il commercialista',0,'10:00',true,'Chiedere quali documenti servono per la prossima scadenza.'],
   ['Sopralluogo in via Verdi',0,'14:30',false,'Portare il metro e la cartella dei campioni.'],
@@ -433,7 +602,7 @@ const initial=()=>({name:'David',mode:'hybrid',next:9,tasks:[
   ['Incontro con Giulia',1,'09:30',false,'Rivedere il progetto dello studio.'],
   ['Ritirare i campioni',1,'15:00',false,''],
   ['Preparare le fatture',3,'11:00',false,'Per i lavori del mese.']
-].map(([title,offset,time,high,notes,status='open'],i)=>({id:i+1,title,date:shift(offset),time,high,notes,status}))});
+].map(([title,offset,time,high,notes,status='open'],i)=>({id:i+1,title,date:shift(offset),time,high,notes,status,clientId:[4,0,4,1,0,5,5,0][i],caseId:[5,0,5,2,0,6,6,0][i]}))});
 const key='segretario-demo-v1:'+location.pathname;
 let saved=true;
 function read(){
@@ -444,6 +613,25 @@ function read(){
   return initial();
 }
 let state=read(), page='home', selected=today, filter='all', query='', messages=[], compose='', feedback='', preference='', undo=null, timer, draft, dialogKind='', returnFocus;
+// Aggiunge gli esempi alla vecchia demo senza assegnare le attività dell'utente.
+if(!Array.isArray(state.clients)){
+  Object.assign(state,sampleWork());
+  const examples=initial().tasks;
+  for(const t of state.tasks){
+    const old=examples.find(e=>e.id===t.id&&e.title===t.title&&e.notes===t.notes);
+    t.clientId=old?.clientId||0;t.caseId=old?.caseId||0;
+  }
+}
+let detail=0,workQuery='',stageFilter='all',linkChoice=false;
+const clientFor=id=>state.clients.find(c=>c.id===Number(id));
+const caseFor=id=>state.cases.find(c=>c.id===Number(id));
+const clientCases=id=>state.cases.filter(c=>c.clientId===id);
+const clientSummary=c=>[c.name,c.company||'Privato'].join(' · ');
+const initials=name=>name.split(/\s+/).filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase();
+const avatar=c=>`<span class="avatar c${c.id%4}" aria-hidden="true">${esc(initials(c.name))}</span>`;
+const folderIcon=`<span class="folderIcon">${icon('folder')}</span>`;
+const stageTag=s=>`<span class="stage tag ${s}">${stages[s]}</span>`;
+const linkedText=t=>[clientFor(t.clientId)?.name,caseFor(t.caseId)?.title].filter(Boolean).join(' · ');
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}}
 persist();
 const sort=(a,b)=>Number(a.status!=='open')-Number(b.status!=='open')||a.date.localeCompare(b.date)||(a.time||'99').localeCompare(b.time||'99')||a.id-b.id;
@@ -458,10 +646,11 @@ const spark=`<span class="spark">${icon('magic')}</span>`;
 const newBtn=`<button class="btn primary" data-act="new" aria-label="Nuova attività">${icon('add')}<span>Nuova attività</span></button>`;
 const localNote=()=>saved?'Solo su questo browser.':'Solo per questa sessione.';
 const storageHint=()=>`${localNote()} Usa dati di fantasia.`;
-const nav=cls=>`<nav class="nav ${cls}" aria-label="Navigazione principale">${Object.entries(pages).map(([k,[i,n]])=>`<button data-act="page" data-val="${k}" ${page===k?'class="active" aria-current="page"':''}>${icon(i)}${n}</button>`).join('')}</nav>`;
+const nav=cls=>`<nav class="nav ${cls}" aria-label="Navigazione principale">${Object.entries(pages).filter(([k])=>k!=='settings').map(([k,[i,n]])=>`<button data-act="page" data-val="${k}" ${page===k?'class="active" aria-current="page"':''}>${icon(i)}${n}</button>`).join('')}</nav>`;
 function shell(content){
-  return `<aside class="rail">${logo}${nav('')}<div class="railFooter"><button class="opinion" data-act="feedback">${icon('bubble')}Lascia un parere</button><div class="local">${badge}<p class="hint">${storageHint()}</p></div></div></aside>
-  <main><div class="shell"><header class="top mobile"><div class="row">${logo}${badge}</div>${newBtn}</header>${content}</div></main>${nav('bottom mobile')}`;
+  const profile=`<button class="profile" data-act="page" data-val="settings" aria-label="Profilo e impostazioni"><span class="avatar">${esc(initials(state.name))}</span><span class="grow">${esc(state.name)}<small>Impostazioni</small></span>${icon('settings')}</button>`;
+  return `<aside class="rail">${logo}${nav('')}<div class="railFooter">${profile}<button class="opinion" data-act="feedback">${icon('bubble')}Lascia un parere</button><div class="local">${badge}<p class="hint">${storageHint()}</p></div></div></aside>
+  <main><div class="shell"><header class="top mobile"><div class="row">${logo}${badge}</div><div class="row">${newBtn}${profile}</div></header>${content}</div></main>${nav('bottom mobile')}`;
 }
 function modeBar(){
   return `<div class="bar row between"><div class="row"><span class="barlabel">Vista iniziale</span><div class="mode" role="group" aria-label="Vista iniziale">${Object.entries(modes).map(([k,[i,n]])=>`<button data-act="mode" data-val="${k}" aria-pressed="${state.mode===k}" class="${state.mode===k?'active':''}">${icon(i)}${n}</button>`).join('')}</div></div>${newBtn}</div>`;
@@ -479,11 +668,13 @@ function task(t,compact=false){
   const date=t.date===today&&page==='home'&&state.mode!=='chat'&&t.time?'':shortDate(t.date);
   const when=[date,t.time].filter(Boolean).join(' · ');
   const meta=[when,t.status==='cancel'?'Annullata':t.status==='done'?'Completata':''].filter(Boolean).join(' · ');
-  return `<div class="task ${t.status}">${compact?'':`<button class="check" data-act="toggle" data-val="${t.id}" aria-label="${status}: ${esc(t.title)}" title="${status}"><span>${active(t)?'':icon(t.status==='done'?'ok':'restore')}</span></button>`}
-    <button class="taskbody" data-act="edit" data-val="${t.id}" aria-label="Apri: ${esc(t.title)}, ${esc(meta)}${t.high?', priorità alta':''}">
+  const ref=detail&&page==='cases'?'':detail&&page==='clients'?caseFor(t.caseId)?.title:linkedText(t);
+  return `<div class="task ${t.status}">${compact?'':`<button class="check" data-act="toggle" data-val="${t.id}" aria-label="${status}: ${esc(t.title)}" title="${status}"><span>${active(t)?'':icon(t.status==='done'?'ok':'restore')}</span></button>`}<div class="taskMain">
+    <button class="taskbody" data-act="edit" data-val="${t.id}" aria-label="Apri: ${esc(t.title)}, ${esc(meta)}${ref?', '+esc(ref):''}${t.high?', priorità alta':''}">
     ${compact?`<span class="daynum"><small>${fmt(t.date,{month:'short'})}</small>${local(t.date).getDate()}</span>`:''}
     <span class="grow"><span class="taskname">${esc(t.title)}</span><span class="meta ${late(t)?'late':''}">${compact?'':icon('time')}${esc(meta)}${!compact&&t.notes?icon('note'):''}</span></span>
-    ${t.high&&active(t)?`<span class="flag">${icon('flag')}Alta</span>`:''}${icon('right','chev')}</button></div>`;
+    ${t.high&&active(t)?`<span class="flag">${icon('flag')}Alta</span>`:''}${icon('right','chev')}</button>
+    ${ref?`<button class="taskRef" data-act="${t.caseId?'case':'client'}" data-val="${t.caseId||t.clientId}" aria-label="Apri ${t.caseId?'pratica':'cliente'}: ${esc(ref)}">${icon(t.caseId?'folder':'people')}<span>${esc(ref)}</span></button>`:''}</div></div>`;
 }
 function group(title,items,empty='',isLate=false){
   if(!items.length&&!empty)return '';
@@ -504,7 +695,7 @@ function upcomingCard(){
   const items=list().filter(upcoming).slice(0,3);
   return `<section class="card upcoming"><div class="row heading between"><div class="row">${icon('calendar')}<h2>In arrivo</h2></div><button class="link" data-act="filterPage" data-val="upcoming">Tutte ${icon('arrow')}</button></div><div class="group">${items.map(t=>task(t,true)).join('')||'<p class="empty">Nessuna attività futura.</p>'}</div></section>`;
 }
-const prompts=(more=false)=>`<div class="row wrap prompts"><button class="quick" data-act="ask" data-val="first">${icon('magic')}${more?'Oggi':'Da dove inizio?'}</button><button class="quick" data-act="ask" data-val="tomorrow">${icon('calendar')}${more?'Domani':'E domani?'}</button>${more?`<button class="quick" data-act="example">${icon('add')}Esempio</button>`:''}</div>`;
+const prompts=(more=false)=>`<div class="row wrap prompts">${more?'':`<button class="quick marioPrompt" data-act="mario">${icon('people')}Chiama Mario</button>`}<button class="quick" data-act="ask" data-val="first">${icon('magic')}${more?'Oggi':'Da dove inizio?'}</button>${more?`<button class="quick" data-act="ask" data-val="tomorrow">${icon('calendar')}Domani</button><button class="quick" data-act="example">${icon('add')}Esempio</button>`:''}</div>`;
 const improveButton=`<button class="quick improve" type="button" data-act="improve" aria-haspopup="dialog">${icon('magic')}Migliora frase</button>`;
 const helper=`<div class="row helper">${improveButton}<span class="hint">Simulazione locale</span></div>`;
 const composer=(mini=false)=>`<form class="composer" id="composer"><textarea aria-label="Scrivi all’assistente demo" placeholder="${mini?'Ricordami di chiamare Mario domani alle 10…':'Scrivi un promemoria…'}" rows="2" maxlength="240" required>${esc(compose)}</textarea><button class="primary iconbtn" type="submit" aria-label="Invia all’assistente">${icon('send')}</button></form>`;
@@ -536,13 +727,123 @@ function pageHead(title,sub,add=true){
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function results(){
   const matches={all:()=>true,open:active,late,upcoming,high:t=>active(t)&&t.high,done:t=>t.status==='done',cancel:t=>t.status==='cancel'};
-  const items=list().filter(matches[filter]).filter(t=>normalize(t.title+' '+t.notes).includes(normalize(query.trim())));
+  const items=list().filter(matches[filter]).filter(t=>normalize([t.title,t.notes,linkedText(t),clientFor(t.clientId)?.company].join(' ')).includes(normalize(query.trim())));
   return group('In ritardo',items.filter(late),'',true)+group('Oggi',items.filter(t=>active(t)&&t.date===today))+group('In arrivo',items.filter(upcoming))+group('Completate',items.filter(t=>t.status==='done'))+group('Annullate',items.filter(t=>t.status==='cancel'))||'<p class="empty">Nessuna attività trovata.</p>';
 }
 function tasksPage(){
-  return `${pageHead('Attività','Cerca tra i tuoi impegni e aggiornali.')}<div class="search">${icon('magnifier')}<input type="search" id="search" placeholder="Cerca per titolo o nota" aria-label="Cerca per titolo o nota" value="${esc(query)}"></div>
+  return `${pageHead('Attività','Cerca tra i tuoi impegni e aggiornali.')}<div class="search">${icon('magnifier')}<input type="search" id="search" placeholder="Cerca attività, clienti, pratiche o note" aria-label="Cerca attività, clienti, pratiche o note" value="${esc(query)}"></div>
   <div class="filters" role="group" aria-label="Filtra attività">${Object.entries(filters).map(([k,v])=>`<button class="${filter===k?'active':''}" aria-pressed="${filter===k}" data-act="filter" data-val="${k}">${v}</button>`).join('')}</div>
   <section class="card results" id="results" aria-live="polite">${results()}</section>`;
+}
+const workSearch=(id,label,value='')=>`<div class="search">${icon('magnifier')}<input type="search" id="${id}" placeholder="${esc(label)}" aria-label="${esc(label)}" value="${esc(value)}"></div>`;
+const workBtn=(act,label,val='',cls='btn primary',symbol='add')=>`<button type="button" class="${cls}" data-act="${act}" data-val="${val}">${symbol?icon(symbol):''}${esc(label)}</button>`;
+const clientTerms=c=>[c.name,c.company,c.email,c.phone,c.address].join(' ');
+const taskCount=items=>`${items.filter(active).length} da fare`;
+const caseDate=c=>c.due?`${c.status==='closed'?'Scadenza':'Entro'} ${shortDate(c.due).toLowerCase()}`:'Senza scadenza';
+function workCards(){
+  const clients=page==='clients',q=normalize(workQuery.trim());
+  const items=clients?state.clients.filter(c=>normalize(clientTerms(c)).includes(q)):state.cases.filter(c=>(stageFilter==='all'||stageFilter===c.status)&&normalize([c.title,c.contact,c.notes,clientTerms(clientFor(c.clientId))].join(' ')).includes(q));
+  if(!items.length)return '<p class="empty">Nessun risultato. Prova a cambiare la ricerca o il filtro.</p>';
+  return items.map(c=>{
+    const related=state.tasks.filter(t=>clients?t.clientId===c.id:t.caseId===c.id);
+    const n=clients?clientCases(c.id).filter(k=>k.status!=='closed').length:0;
+    return `<button class="card record" data-act="${clients?'client':'case'}" data-val="${c.id}">
+      <span class="row">${clients?avatar(c):folderIcon}<span class="grow"><strong>${esc(clients?c.name:c.title)}</strong><small>${esc(clients?c.company||'Privato':clientFor(c.clientId).name)}</small></span>${icon('right','chev')}</span>
+      <span class="line row between wrap">${clients?`<span class="row">${icon('folder')}${n} ${n===1?'pratica aperta':'pratiche aperte'}</span><span class="row">${icon('list')}${taskCount(related)}</span>`:`${stageTag(c.status)}<span class="row ${c.status!=='closed'&&c.due&&c.due<today?'late':''}">${icon('calendar')}${caseDate(c)}</span>`}</span>
+      </button>`;
+  }).join('');
+}
+function workPage(){
+  const clients=page==='clients';
+  if(detail)return workDetail(clients);
+  const title=clients?'Clienti':'Pratiche';
+  const counters=clients?`${state.clients.length} contatti · ${state.cases.filter(c=>c.status!=='closed').length} pratiche aperte`:`${state.cases.filter(c=>c.status==='active').length} in corso · ${state.cases.filter(c=>c.status==='wait').length} in attesa`;
+  const filters=clients?'':`<div class="filters" role="group" aria-label="Stato pratica">${Object.entries({all:'Tutte',...stages}).map(([value,label])=>`<button class="${value===stageFilter?'active':''}" aria-pressed="${value===stageFilter}" data-act="stage" data-val="${value}">${value==='closed'?'Chiuse':label}</button>`).join('')}</div>`;
+  return `<div class="row between pagehead wrap"><div><h1>${title}</h1><p class="muted">${counters}</p></div><div>${workBtn(clients?'newClient':'newCase',clients?'Nuovo cliente':'Nuova pratica')}</div></div>
+    ${workSearch('workSearch',clients?'Cerca nome, azienda o recapito':'Cerca pratica, cliente o referente',workQuery)}${filters}
+    <section id="directory" class="directory" aria-live="polite">${workCards()}</section>`;
+}
+function workSection(title,action,body){
+  return `<section class="card"><div class="row heading between wrap"><h2>${title}</h2>${action}</div>${body}</section>`;
+}
+function workDetail(isClient){
+  const file=isClient?null:caseFor(detail),client=clientFor(file?file.clientId:detail);
+  const files=isClient?clientCases(detail):[file];
+  const jobs=list().filter(t=>isClient?t.clientId===detail:t.caseId===detail);
+  const entries=state.entries.filter(e=>files.some(c=>c.id===e.caseId)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  const info=[['phone',client.phone],['mail',client.email],['pin',client.address]].filter(([,v])=>v);
+  const contacts=workSection(isClient?'Recapiti':'Cliente e referente','',`<div class="peopleInfo">
+    ${file?`<button class="entry" data-act="client" data-val="${client.id}">${avatar(client)}<span class="grow"><strong>${esc(client.name)}</strong><small>${esc(client.company||'Privato')}</small></span>${icon('right','chev')}</button>
+    <p class="hint">Referente: ${esc(file.contact||client.name)}</p>`:''}
+    ${info.map(([i,v])=>`<p class="row">${icon(i)}<span class="grow">${esc(v)}</span></p>`).join('')||'<p class="hint">Nessun recapito inserito.</p>'}</div>`);
+  const related=isClient?workSection('Pratiche',workBtn('newCase','Nuova',detail,'link'),`<div class="roster">${files.map(c=>`
+    <button class="entry" data-act="case" data-val="${c.id}">${folderIcon}<span class="grow"><strong>${esc(c.title)}</strong><small>${caseDate(c)}</small></span>${stageTag(c.status)}${icon('right','chev')}</button>`).join('')||'<p class="empty">Nessuna pratica per ora.</p>'}</div>`):
+    workSection('Stato e scadenza',workBtn('editCase','Modifica',detail,'link',''),`<div class="peopleInfo"><div class="row wrap">${stageTag(file.status)}<span class="hint">${file.due?fmt(file.due,{day:'numeric',month:'long',year:'numeric'}):'Senza scadenza'}</span></div></div><p class="subnote">${esc(file.notes||'Nessuna nota sulla pratica.')}</p>`);
+  const activity=workSection('Attività',progress(jobs.filter(t=>t.status!=='cancel')),`<div class="roster">${jobs.map(t=>task(t)).join('')||'<p class="empty">Nessuna attività collegata.</p>'}</div>`);
+  const history=workSection('Storico e documenti',file?workBtn('newEntry','Aggiungi',file.id,'link'):'',`<div class="roster">${entries.map(e=>`
+    <button class="entry" data-act="entry" data-val="${e.id}">${icon(e.type==='Email'?'mail':e.type==='Telefonata'?'phone':'note')}<span class="grow"><strong>${esc(e.title)}</strong><small>${esc(e.type)} · ${shortDate(e.date)}${isClient?' · '+esc(caseFor(e.caseId).title):''}</small></span>${icon('right','chev')}</button>`).join('')||'<p class="empty">Nessuna comunicazione o documento.</p>'}</div>`);
+  return `<div class="detailTop row between">${workBtn('directory',isClient?'Tutti i clienti':'Tutte le pratiche','','link','left')}
+    ${isClient?workBtn('editClient','Modifica',client.id,'btn',''):workBtn('client','Apri cliente',client.id,'btn','people')}</div>
+    <section class="card detailHero row wrap">${isClient?avatar(client):folderIcon}<div class="grow">${file?stageTag(file.status):''}<h1>${esc(isClient?client.name:file.title)}</h1>
+    <p class="subtitle">${esc(isClient?client.company||'Privato':clientSummary(client))}</p></div>${workBtn('new','Nuova attività')}</section>
+    <div class="detailGrid ${isClient?'':'caseGrid'}"><div class="stack">${isClient?contacts:related}${isClient?related:contacts}</div><div class="stack">${activity}${history}</div></div>`;
+}
+function openRecord(type,id){
+  if(page!==type){workQuery='';stageFilter='all'}
+  page=type;detail=Number(id);render();window.scrollTo(0,0);
+  const h=$('main h1');h.tabIndex=-1;h.focus({preventScroll:true});
+}
+const linker=$('#linker');
+function linkPanel(title,body){
+  linker.innerHTML=`<div class="dialogHead row between"><h2 id="linkTitle">${esc(title)}</h2><button type="button" class="iconbtn" data-act="dismissLink" aria-label="Chiudi">${icon('close')}</button></div><div class="dialogBody">${body}</div>`;
+  if(!linker.open)linker.showModal();
+  linker.scrollTop=0;
+  $('#linkTitle').tabIndex=-1;$('#linkTitle').focus({preventScroll:true});
+}
+function field(name,label,value='',type='text',required=false,max=100){
+  return `<label class="both">${label}<input class="field" name="${name}" type="${type}" ${required?'required':''} ${type==='date'?dateBounds:''} value="${esc(value)}" maxlength="${max}"></label>`;
+}
+const workSelect=(name,label,pairs,value)=>`<label class="both">${label}<select class="field" required name="${name}">${pairs.map(([id,text])=>`<option value="${esc(id)}" ${String(id)===String(value)?'selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
+const memo=(key,label,body='')=>`<label class="both">${label}<textarea class="field" name="${key}" rows="2" maxlength="1200">${esc(body)}</textarea></label>`;
+function recordForm(type,id=0,owner=0){
+  const inTask=modal.open;
+  const person=type==='client',file=type==='case';
+  const record=(person?clientFor(id):file?caseFor(id):state.entries.find(e=>e.id===id))||{};
+  const heading=person?id?'Modifica cliente':'Nuovo cliente':file?id?'Modifica pratica':'Nuova pratica':id?'Dettaglio voce':'Aggiungi allo storico';
+  const clientId=file?record.clientId||owner:0;
+  const clients=state.clients.map(c=>[c.id,clientSummary(c)]);
+  const fields=person?
+    field('name','Nome e cognome',record.name,'text',true,70)+field('company','Azienda (facoltativa)',record.company)+field('phone','Telefono',record.phone,'tel',false,35)+field('email','Email',record.email,'email')+field('address','Indirizzo',record.address):
+    file?`${clientId?`<p class="row both">${avatar(clientFor(clientId))}<span class="grow">${esc(clientSummary(clientFor(clientId)))}</span></p>`:workSelect('clientId','Cliente',[['','Seleziona cliente'],...clients],'')}
+    ${field('title','Nome pratica',record.title,'text',true)}${field('contact','Referente (se diverso dal cliente)',record.contact)}
+    ${workSelect('status','Stato',Object.entries(stages),record.status||'active')}${field('due','Scadenza (facoltativa)',record.due,'date')}${memo('notes','Note',record.notes)}`:
+    `${workSelect('type','Tipo',['Telefonata','Email','Preventivo','Documento','Nota'].map(v=>[v,v]),record.type)}${field('title','Titolo',record.title,'text',true)}${field('date','Data',record.date||today,'date',true)}${memo('body','Contenuto',record.body)}`;
+  const back=inTask?workBtn(file?'pickClient':'chooseClient','Indietro',file?owner:'','btn',''):workBtn('dismissLink','Chiudi','','btn','');
+  linkPanel(heading,`<form id="recordForm" class="recordForm" autocomplete="off">
+    <p class="hint">${!person&&!file?'Solo una voce di esempio, senza allegati o invii. ':''}Usa dati di fantasia.${inTask?' La scheda verrà salvata subito, il promemoria solo alla conferma.':''}</p>
+    <div class="formgrid">${fields}</div><div class="actions">${back}<button class="btn primary">${id?'Salva modifiche':person?'Crea cliente':file?'Crea pratica':'Aggiungi'}</button></div>
+    </form>`);
+  $('#recordForm').onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const form=e.currentTarget;
+    const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+    const name=form.querySelector('[name=name],[name=title]');
+    if(!name.value.trim()){name.setCustomValidity('Scrivi almeno una parola.');name.reportValidity();return}
+    const collection=person?state.clients:file?state.cases:state.entries;
+    const item={...record,...data,id:id||collection.reduce((max,x)=>Math.max(max,x.id),0)+1};
+    if(file)item.clientId=clientId||Number(data.clientId);
+    if(!person&&!file)item.caseId=record.caseId||owner;
+    if(id)Object.assign(record,item);else collection.push(item);
+    persist();render();
+    if(inTask){
+      if(person)chooseCase(item.id);
+      else applyLink(item.clientId,item.id);
+    }else{
+      linker.close();
+      if(person||file)openRecord(person?'clients':'cases',item.id);
+      announce(id?'Modifiche salvate':person?'Cliente creato':file?'Pratica creata':'Voce aggiunta');
+    }
+  };
 }
 function settings(){
   return `${pageHead('Impostazioni','Personalizza questa copia della demo.',false)}<div class="settings">
@@ -551,7 +852,7 @@ function settings(){
   <section class="card pad"><div class="row between"><h2>Demo locale</h2>${badge}</div><p>${storageHint()} Non c’è sincronizzazione tra le copie. Il file HTML non contiene le modifiche che fai nel browser.</p><p style="margin-top:10px">L’assistente riconosce alcune frasi di esempio, senza usare un’AI reale. Non invia messaggi, notifiche o promemoria. La chat si svuota alla chiusura.</p><button class="btn danger" data-act="reset">${icon('restore')}Ripristina demo</button></section></div>`;
 }
 function render(){
-  const content=page==='home'?home():page==='tasks'?tasksPage():page==='assistant'?`<div class="solo">${pageHead('Assistente',`Prova: “Ricordami di chiamare Mario domani alle 10”.`)}${chat()}</div>`:settings();
+  const content=page==='home'?home():page==='clients'||page==='cases'?workPage():page==='tasks'?tasksPage():page==='assistant'?`<div class="solo">${pageHead('Assistente',`Prova: “Ricordami di chiamare Mario domani alle 10”.`)}${chat()}</div>`:settings();
   app.innerHTML=shell(content);
   document.title=`${pages[page][1]} · Segretario AI · Demo`;
   const box=$('.messages');
@@ -562,7 +863,7 @@ function focusAction(act,val){
   el?.focus({preventScroll:true});
 }
 function go(to,f='all'){
-  page=to;filter=f;query='';selected=today;
+  page=to;filter=f;query='';selected=today;detail=0;workQuery='';stageFilter='all';
   render();window.scrollTo(0,0);focusAction('page',page);
 }
 function announce(text,callback){
@@ -582,15 +883,76 @@ function closeDialog(){
   if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
 }
 const dateBounds='min="1000-01-01" max="9999-12-31"';
+const words=s=>normalize(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const mentions=(text,term)=>!!term&&` ${words(text)} `.includes(` ${words(term)} `);
+function matchClients(text){
+  const exact=state.clients.filter(c=>mentions(text,c.name)||mentions(text,c.company));
+  if(exact.length)return exact;
+  const firstNames=state.clients.filter(c=>{
+    const name=c.name.split(/\s+/)[0];
+    return name.length>=3&&mentions(text,name);
+  });
+  const files=state.cases.filter(k=>k.status!=='closed'&&mentions(text,k.title));
+  const owners=state.clients.filter(c=>files.some(k=>k.clientId===c.id));
+  if(!firstNames.length)return owners;
+  return firstNames;
+}
+function currentPhrase(){return $('#taskTitle').value.trim()}
+function association(){
+  const c=clientFor(draft.clientId),k=caseFor(draft.caseId);
+  return `<button type="button" class="association row both" id="association" data-act="chooseClient" aria-haspopup="dialog">
+    ${c?avatar(c):icon('people')}<span class="grow">${esc(c?c.name:linkChoice?'Senza cliente':'Abbina cliente e pratica')}
+    <small>${esc(k?k.title:c?[c.company||'Privato','Nessuna pratica'].join(' · '):'Facoltativo · Puoi lasciarlo indipendente')}</small>${c?.phone?`<small>${esc(c.phone)}</small>`:''}</span>${icon('right','chev')}</button>`;
+}
+function applyLink(clientId=0,caseId=0){
+  if(caseId&&caseFor(caseId)?.clientId!==clientId)return;
+  draft.clientId=clientId;draft.caseId=caseId;linkChoice=true;
+  $('#association').outerHTML=association();
+  linker.close();$('#association').focus({preventScroll:true});
+}
+function chooseClient(){
+  const phrase=currentPhrase(),matches=matchClients(phrase);
+  const names=[...new Set(matches.map(c=>c.name.split(/\s+/)[0]))];
+  const title=matches.length>1&&names.length===1?`Quale ${names[0]} intendi?`:matches.length===1?'È questo il cliente?':'A chi lo abbini?';
+  const form=$('#editForm').elements;
+  const schedule=[form.date.value?shortDate(form.date.value):'',form.time.value].filter(Boolean).join(' · ');
+  const summary=phrase?`<p class="taskSummary">${esc(phrase)}<small>${esc(schedule)}</small></p>`:'<p class="hint">Scegli un cliente o lascia il promemoria indipendente.</p>';
+  linkPanel(title,`${summary}${workSearch('clientLookup','Cerca nella rubrica')}
+    <div class="choices" id="clientChoices"></div>
+    <div class="linkActions">${workBtn('newClient','Nuovo cliente','','link')}${workBtn('noClient','Senza cliente','','btn','')}</div>`);
+  const update=()=>{
+    const q=normalize($('#clientLookup').value.trim());
+    const items=q?state.clients.filter(c=>normalize(clientTerms(c)).includes(q)):matches.length?matches:state.clients;
+    $('#clientChoices').innerHTML=items.map(c=>`<button class="pick ${matches.length===1&&matches[0]===c?'suggested':''}" data-act="pickClient" data-val="${c.id}">${avatar(c)}
+      <span class="grow"><strong>${esc(c.name)}</strong><small>${esc(c.company||'Privato')}</small><span class="phoneLine">${esc(c.phone||c.email)}</span></span>${icon('right','chev')}</button>`).join('')||'<p class="empty">Nessun cliente trovato.</p>';
+  };
+  $('#clientLookup').oninput=update;update();
+}
+function chooseCase(id){
+  const c=clientFor(id),items=clientCases(id),phrase=currentPhrase();
+  const matches=items.filter(k=>k.status!=='closed'&&mentions(phrase,k.title));
+  const selected=matches.length===1?matches[0]:null;
+  items.sort((a,b)=>Number(b===selected)-Number(a===selected)||Number(a.status==='closed')-Number(b.status==='closed'));
+  linkPanel('A quale pratica?',`<button class="link crumb" data-act="chooseClient">${icon('left')}${esc(clientSummary(c))}</button>
+    <p class="hint">${items.length?'Scegli la pratica o collega l’attività solo al cliente.':'Nessuna pratica per questo cliente. Puoi crearne una o continuare senza.'}</p>
+    <div class="choices">${items.map(k=>`<button class="pick ${k===selected?'suggested':''}" data-act="pickCase" data-val="${k.id}">${folderIcon}<span class="grow">
+      <strong>${esc(k.title)}</strong><small>${k===selected?'Suggerita · ':''}${stages[k.status]} · ${caseDate(k)}</small></span>${icon('right','chev')}</button>`).join('')}</div>
+    <div class="linkActions">${workBtn('newCase','Nuova pratica',id,'link')}${workBtn('noCase','Nessuna pratica',id,'btn','')}</div>`);
+}
 function edit(t={},kind='new',note=''){
-  draft={title:'',date:page==='home'&&state.mode==='agenda'?selected:today,time:'',high:false,notes:'',status:'open',...t};
+  const linkedCase=page==='cases'&&detail?caseFor(detail):null;
+  const clientId=linkedCase?.clientId||(page==='clients'?detail:0);
+  draft={title:'',date:page==='home'&&state.mode==='agenda'?selected:today,time:'',high:false,notes:'',status:'open',clientId,caseId:linkedCase?.id||0,...t};
+  linkChoice=!!(draft.clientId||draft.id);
   dialogKind=kind;
   const existing=!!draft.id,proposal=kind==='proposal';
+  const ask=proposal&&matchClients(draft.title).length>0;
   const title=proposal?'Conferma il promemoria':existing?'Modifica attività':'Nuova attività';
   show(title,`<form id="editForm">
     <p class="hint">${proposal?'Proposta della demo locale. Controlla i dettagli prima di salvare. '+esc(note):'Usa solo dati di fantasia. Nessuna notifica verrà inviata.'}</p>
     <div class="formgrid">
     <div class="both"><div class="row between titlebar"><label for="taskTitle">Attività</label>${improveButton}</div><textarea id="taskTitle" rows="2" class="field" name="title" maxlength="240" placeholder="Es. Chiamare Mario" required>${esc(draft.title)}</textarea></div>
+    ${association()}
     <label>Data<input class="field" type="date" name="date" required ${dateBounds} value="${esc(draft.date)}"></label>
     <label>Ora <span class="muted">(facoltativa)</span><input class="field" type="time" name="time" value="${esc(draft.time)}"></label>
     <label class="both">Priorità<select class="field" name="priority"><option value="normal">Normale</option><option value="high" ${draft.high?'selected':''}>Alta</option></select></label>
@@ -599,7 +961,8 @@ function edit(t={},kind='new',note=''){
     <div class="actions">${existing?`<button class="danger" type="button" data-act="changeStatus" data-val="${draft.status==='open'?'cancel':'open'}">${draft.status==='open'?'Annulla attività':'Riapri attività'}</button>`:''}
     <button type="button" data-act="close" class="btn">${proposal?'Scarta':'Chiudi'}</button><button class="btn primary">${existing?'Salva modifiche':proposal?'Conferma e salva':'Salva attività'}</button></div>
     ${existing&&active(draft)?`<button type="button" class="link" data-act="changeStatus" data-val="done">${icon('ok')}Segna come completata</button>`:''}
-    </form>`,existing?'':'[name=title]');
+    </form>`,existing||proposal?'':'[name=title]');
+  if(ask)chooseClient();
 }
 function changeStatus(id,status){
   const t=taskFor(id);if(!t)return;
@@ -733,12 +1096,17 @@ function respond(text){
 }
 function refreshDay(){
   const now=iso(new Date());
-  if(now!==today&&!modal.open&&!review.open){today=now;selected=today;render()}
+  if(now!==today&&!modal.open&&!review.open&&!linker.open){today=now;selected=today;render()}
 }
 window.addEventListener('focus',refreshDay);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
 document.addEventListener('input',e=>{
   if(e.target.id==='search'){query=e.target.value;$('#results').innerHTML=results()}
+  if(e.target.id==='workSearch'){workQuery=e.target.value;$('#directory').innerHTML=workCards()}
+  if(e.target.id==='taskTitle'){
+    const matches=matchClients(e.target.value);
+    linkChoice=!!draft.clientId&&(!matches.length||matches.some(c=>c.id===draft.clientId));
+  }
   if(e.target.closest('#composer'))compose=e.target.value;
   if(e.target.setCustomValidity)e.target.setCustomValidity('');
 });
@@ -758,6 +1126,9 @@ document.addEventListener('submit',e=>{
   if(form.id==='editForm'){
     const existing=!!draft.id,proposal=dialogKind==='proposal';
     const t={...draft,title:data.get('title').trim(),date:data.get('date'),time:data.get('time'),notes:data.get('notes').trim(),high:data.get('priority')==='high'};
+    const matches=matchClients(t.title);
+    if(matches.length&&!linkChoice){chooseClient();return}
+    if(t.caseId&&caseFor(t.caseId)?.clientId!==t.clientId){chooseClient();return}
     if(existing)Object.assign(taskFor(t.id),t);else{t.id=state.next++;state.tasks.push(t)}
     if(proposal){messages.push({text:compose.trim(),user:true},{text:'Ho aggiunto questa attività alla demo.',ids:[t.id]});compose=''}
     else if(!existing&&$('.chat'))messages.push({text:'Attività aggiunta alla demo.',ids:[t.id]});
@@ -765,6 +1136,7 @@ document.addEventListener('submit',e=>{
     if(page==='tasks'&&!existing){filter='all';query=''}
     closeDialog();persist();render();focusAction('edit',t.id);
     announce(`${existing?'Attività aggiornata':'Attività salvata'} · ${shortDate(t.date)}${t.time?' alle '+t.time:''}`);
+    if(t.clientId)toast.insertAdjacentHTML('beforeend',workBtn(t.caseId?'case':'client',t.caseId?'Apri pratica':'Apri cliente',t.caseId||t.clientId,'',''));
   }
 });
 document.addEventListener('click',e=>{
@@ -772,6 +1144,24 @@ document.addEventListener('click',e=>{
   const {act,val}=b.dataset;
   switch(act){
     case 'page':go(val);break;
+    case 'client':case 'case':announce('');openRecord(act+'s',val);break;
+    case 'directory':openRecord(page,0);break;
+    case 'stage':stageFilter=val;render();focusAction(act,val);break;
+    case 'newClient':recordForm('client');break;
+    case 'editClient':recordForm('client',Number(val));break;
+    case 'newCase':recordForm('case',0,Number(val));break;
+    case 'editCase':recordForm('case',Number(val));break;
+    case 'newEntry':recordForm('entry',0,Number(val));break;
+    case 'entry':recordForm('entry',Number(val));break;
+    case 'dismissLink':linker.close();break;
+    case 'chooseClient':chooseClient();break;
+    case 'pickClient':chooseCase(Number(val));break;
+    case 'pickCase':applyLink(caseFor(val).clientId,Number(val));break;
+    case 'noCase':applyLink(Number(val));break;
+    case 'noClient':applyLink();break;
+    case 'mario':
+      compose='Ricordami di chiamare Mario domani alle 10';
+      $('#composer textarea').value=compose;respond(compose);break;
     case 'mode':state.mode=val;persist();go('home');focusAction(act,val);break;
     case 'filterPage':go('tasks',val);break;
     case 'filter':filter=val;render();focusAction(act,val);break;
@@ -796,7 +1186,7 @@ document.addEventListener('click',e=>{
     case 'keepText':review.close();break;
     case 'clearChat':messages=[];render();announce('Riepilogo aggiornato');break;
     case 'feedback':feedbackDialog();break;
-    case 'reset':dialogKind='reset';confirmAction('Ripristinare la demo?','Le tue modifiche in questo browser verranno eliminate. Torneranno il nome David, la vista Ibrida e le attività di esempio.','confirmReset','Ripristina');break;
+    case 'reset':dialogKind='reset';confirmAction('Ripristinare la demo?','Le tue modifiche in questo browser verranno eliminate. Torneranno il nome David, la vista Ibrida e i clienti, le pratiche e le attività di esempio.','confirmReset','Ripristina');break;
     case 'confirmReset':state=initial();compose='';feedback='';preference='';messages=[];closeDialog();persist();go('home');announce('Demo ripristinata');break;
   }
 });
