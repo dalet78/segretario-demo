@@ -308,6 +308,35 @@ html{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 .chat .quick .icon{display:none}
 .chat .write .quick{padding:0 11px}
 }
+.improve{background:#f1edff;color:#5436bf;border-color:#d9d0ff;min-height:40px;gap:7px;font-size:13px}
+.improve .icon{width:17px;height:17px}
+.assistantBox:has(textarea:not(:placeholder-shown)) .prompts,.write:has(textarea:not(:placeholder-shown)) .prompts{display:none}
+.assistantBox:has(textarea:placeholder-shown) .helper,.write:has(textarea:placeholder-shown) .helper{display:none}
+.helper{gap:9px;flex-wrap:wrap}
+.assistantBox .helper{margin-top:12px}
+.write{display:flex;flex-direction:column}
+.write .helper{margin-bottom:12px;order:-1}
+.helper .hint{font-size:12px}
+.titlebar{gap:4px;flex-wrap:wrap}
+.titlebar .improve{min-height:38px}
+#taskTitle{margin-top:5px;min-height:46px;max-height:155px;resize:vertical;line-height:1.45;field-sizing:content}
+.composer textarea:not(:placeholder-shown){field-sizing:content;height:auto;min-height:44px;max-height:108px}
+.reviewText{font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.reviewLabel{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.suggestion{margin:18px 0 13px;background:linear-gradient(135deg,#f2eeff,#faf9ff);border:1px solid #ded7fa;border-radius:16px;padding:16px}
+.suggestion .reviewLabel{color:#5636b9;gap:6px}
+.suggestion .reviewText{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.suggestion .meta{margin-top:12px;gap:7px 12px}
+.suggestion .meta span{gap:5px}
+.suggestion .notes{font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#review .actions{margin-top:15px}
+#review .actions .btn{flex:1;padding-inline:10px}
+@media(max-width:460px){
+#review .actions{flex-direction:column-reverse;align-items:stretch}
+.helper .hint{font-size:11px}
+.write .helper{margin-bottom:10px}
+}
+@media(max-width:370px){.helper .hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -375,6 +404,7 @@ html{scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 </svg>
 <div id="app"></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<dialog id="review" aria-labelledby="reviewTitle"></dialog>
 <div aria-live="polite" role="status" class="toast" id="toast"></div>
 <script>
 (()=>{
@@ -475,9 +505,11 @@ function upcomingCard(){
   return `<section class="card upcoming"><div class="row heading between"><div class="row">${icon('calendar')}<h2>In arrivo</h2></div><button class="link" data-act="filterPage" data-val="upcoming">Tutte ${icon('arrow')}</button></div><div class="group">${items.map(t=>task(t,true)).join('')||'<p class="empty">Nessuna attività futura.</p>'}</div></section>`;
 }
 const prompts=(more=false)=>`<div class="row wrap prompts"><button class="quick" data-act="ask" data-val="first">${icon('magic')}${more?'Oggi':'Da dove inizio?'}</button><button class="quick" data-act="ask" data-val="tomorrow">${icon('calendar')}${more?'Domani':'E domani?'}</button>${more?`<button class="quick" data-act="example">${icon('add')}Esempio</button>`:''}</div>`;
+const improveButton=`<button class="quick improve" type="button" data-act="improve" aria-haspopup="dialog">${icon('magic')}Migliora frase</button>`;
+const helper=`<div class="row helper">${improveButton}<span class="hint">Simulazione locale</span></div>`;
 const composer=(mini=false)=>`<form class="composer" id="composer"><textarea aria-label="Scrivi all’assistente demo" placeholder="${mini?'Ricordami di chiamare Mario domani alle 10…':'Scrivi un promemoria…'}" rows="2" maxlength="240" required>${esc(compose)}</textarea><button class="primary iconbtn" type="submit" aria-label="Invia all’assistente">${icon('send')}</button></form>`;
 function assistantBox(){
-  return `<section class="card assistantBox"><div class="row">${spark}<div class="grow"><h2>Assistente</h2><p class="hint">Simulazione locale</p></div></div>${composer(true)}${prompts()}</section>`;
+  return `<section class="card assistantBox"><div class="row">${spark}<div class="grow"><h2>Assistente</h2><p class="hint">Simulazione locale</p></div></div>${composer(true)}${prompts()}${helper}</section>`;
 }
 function week(){
   const start=shift(-((local(selected).getDay()+6)%7),selected),end=shift(6,start);
@@ -490,7 +522,7 @@ function chat(){
   const conversation=messages.length?messages:[{text:first.length?summary().replace(/<\/?b>/g,''):'Sei in pari per oggi. Vuoi aggiungere un promemoria?',ids:first.map(t=>t.id)}];
   return `<section class="card chat"><div class="row heading">${spark}<div class="grow"><h2>Assistente</h2><p class="hint">Simulazione locale · Nessuna notifica</p></div>${messages.length?`<button class="iconbtn" data-act="clearChat" title="Torna al riepilogo" aria-label="Torna al riepilogo">${icon('restore')}</button>`:''}</div>
     <div class="messages" role="log" aria-label="Conversazione">${conversation.map(m=>`<div class="message ${m.user?'user':''}">${esc(m.text)}</div>${m.ids?.length?`<div class="chatTasks">${m.ids.map(taskFor).filter(Boolean).map(t=>task(t)).join('')}</div>`:''}`).join('')}</div>
-    <div class="write">${prompts(true)}${composer()}</div></section>`;
+    <div class="write">${prompts(true)}${composer()}${helper}</div></section>`;
 }
 function home(){
   const m=state.mode;
@@ -558,7 +590,7 @@ function edit(t={},kind='new',note=''){
   show(title,`<form id="editForm">
     <p class="hint">${proposal?'Proposta della demo locale. Controlla i dettagli prima di salvare. '+esc(note):'Usa solo dati di fantasia. Nessuna notifica verrà inviata.'}</p>
     <div class="formgrid">
-    <label class="both">Attività<input class="field" name="title" maxlength="240" placeholder="Es. Chiamare Mario" required value="${esc(draft.title)}"></label>
+    <div class="both"><div class="row between titlebar"><label for="taskTitle">Attività</label>${improveButton}</div><textarea id="taskTitle" rows="2" class="field" name="title" maxlength="240" placeholder="Es. Chiamare Mario" required>${esc(draft.title)}</textarea></div>
     <label>Data<input class="field" type="date" name="date" required ${dateBounds} value="${esc(draft.date)}"></label>
     <label>Ora <span class="muted">(facoltativa)</span><input class="field" type="time" name="time" value="${esc(draft.time)}"></label>
     <label class="both">Priorità<select class="field" name="priority"><option value="normal">Normale</option><option value="high" ${draft.high?'selected':''}>Alta</option></select></label>
@@ -598,17 +630,87 @@ async function copyFeedback(data){
     status.querySelector('textarea').select();
   }
 }
-function parse(text){
-  let s=text.trim().replace(/^(?:per favore[ ,]*)?(?:ricordami(?:\s+di)?|aggiungi(?:\s+(?:un(?:a|’|')?\s*)?(?:promemoria|attivit[aà]))?|devo|crea un promemoria(?: per)?)\s*[:,-]?\s+/i,'');
-  let date=today,time='',high=false,warning='';
-  s=s.replace(/\b(?:dopodomani|domani|oggi)\b/i,word=>{date=shift(({oggi:0,domani:1,dopodomani:2})[word.toLowerCase()]);return ''});
-  s=s.replace(/\b(?:alle|all['’]|ore)\s*(\d{1,2})(?:[:.](\d{2}))?(?!\d|[.:]\d)/i,(all,h,m='00')=>{
-    if(+h>23||+m>59){warning='Orario non valido: correggilo nel modulo.';return all}
-    time=pad(h)+':'+m;return '';
-  });
-  s=s.replace(/(?:priorit[aà] alta|urgente)\b/i,()=>{high=true;return ''});
-  const title=cap(s.replace(/\s+/g,' ').replace(/^[\s,:.-]+|[\s,:.!-]+$/g,''));
+const dictatedExample='Domani alle dieci devo ricordarmi di chiamare quel cliente Mario per vedere se ha accettato il preventivo che gli ho mandato.';
+const hours='zero una due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti ventuno ventidue ventitré'.split(' ');
+const hourPattern=new RegExp(`\\b(?:alle\\s+|all['’]\\s*|ore\\s+)(\\d{1,2}|${hours.join('|')}|ventitre)(?:[:.](\\d{2})|\\s+e\\s+(mezz[ao]|un quarto|trenta|quindici))?(?![\\p{L}\\d]|[.:]\\d)`,'giu');
+const intro=/^(?:per favore[ ,]*)?(?:ricordami(?:\s+di)?|aggiungi(?:\s+(?:un(?:a|’|')?\s*)?(?:promemoria|attivit[aà]))?|devo(?:\s+ricordarmi\s+di)?|mi devo ricordare di|ricordarsi di|crea un promemoria(?: per)?)\s*[:,]?\s+/i;
+function parse(text,base={}){
+  let s=text.trim().replace(intro,'');
+  let date=base.date??today,time=base.time||'',high=!!base.high,warning='';
+  const days=/\b(?:dopodomani|domani|oggi)\b/gi;
+  const dayCount=(s.match(days)||[]).length,hourCount=(s.match(hourPattern)||[]).length;
+  const ambiguous=dayCount>1||hourCount>1||/\b(?:non|entro|dopo|prima|dalle|fino|verso|circa|pomeriggio|sera|notte|meno|tra le)\b/i.test(s);
+  if(!ambiguous){
+    s=s.replace(days,word=>{date=shift(({oggi:0,domani:1,dopodomani:2})[word.toLowerCase()]);return ''});
+    s=s.replace(hourPattern,(all,h,m,spoken)=>{
+      const hour=/^\d+$/.test(h)?Number(h):hours.indexOf(h.toLowerCase().replace('ventitre','ventitré'));
+      const minute=spoken?(/quarto|quindici/i.test(spoken)?15:30):Number(m||0);
+      if(hour<0||hour>23||minute>59){warning='Orario non valido: correggilo nel modulo.';return all}
+      time=pad(hour)+':'+pad(minute);return '';
+    });
+    s=s.replace(/\b(?:priorit[aà] alta|urgente)\b/i,()=>{high=true;return ''});
+  }else if(dayCount||hourCount)warning='Ho lasciato i riferimenti temporali nel testo. Verifica data e ora.';
+  const title=cap(s.replace(/\s+/g,' ').replace(/^[\s,:]+|[\s,:.!]+$/g,'').replace(intro,''));
   return {title,date,time,high,warning};
+}
+// Regole locali e conservative: nessun invio del testo, nessuna modifica automatica.
+function polish(raw,base){
+  const clean=raw.trim().replace(/\s+/g,' ')
+    .replace(/(?:^|\s)(?:eh+m*|ehm+|uhm+|mmm+)\b[,. ]*/gi,' ')
+    .replace(/^(?:allora|dunque|senti)[, ]+/i,'')
+    .replace(/\b(di|il|la|lo|gli|le|per|devo|a|al|chiamare|inviare|mandare|pagare|controllare)(?:[ ,]+\1\b)+/gi,'$1')
+    .replace(/\s+([,.;!?])/g,'$1').replace(/([,;!?])(?=\p{L})/gu,'$1 ')
+    .replace(/\b(?:riccordami|ricodrami)\b/gi,'ricordami')
+    .replace(/\bchiamre\b/gi,'chiamare').replace(/\bprevetivo\b/gi,'preventivo')
+    .replace(/\bun p[oò][’']?\s+di\b/gi,'un po’ di').replace(/\bperche\b/gi,'perché')
+    .replace(/\bqual\s*['’]è\b/gi,'qual è').trim();
+  const result=parse(clean,base);
+  let title=result.title.replace(/^(?:per favore|allora|dunque)[, ]+/i,'').replace(intro,'')
+    .replace(/^([Cc]hiamare|[Cc]ontattare|[Rr]ichiamare) (?:quel cliente|il cliente|la cliente|quella cliente) (?=\p{Lu})/u,'$1 ')
+    .replace(/\bper vedere se ha accettato il preventivo\b/gi,'per verificare l’accettazione del preventivo')
+    .replace(/\bper vedere se\b/gi,'per verificare se')
+    .replace(/[, ]+per favore$/i,'').trim();
+  let notes=base.notes||'';
+  if(/\bpreventivo che (?:gli|le) ho (?:mandato|inviato)$/i.test(title)&&notes.length<1170){
+    title=title.replace(/ che (?:gli|le) ho (?:mandato|inviato)$/i,'');
+    if(!notes.includes('Preventivo già inviato.'))notes+=(notes?'\n':'')+'Preventivo già inviato.';
+  }
+  if(!title||title.length>240)return {...base,title:raw,warning:'Non ho trovato una correzione sicura.'};
+  return {...result,title:cap(title),notes};
+}
+const review=$('#review');
+function reviewText(){
+  const form=modal.open?$('#editForm'):null;
+  const input=form?form.elements.title:$('#composer textarea');
+  const raw=input.value;
+  if(!raw.trim()){input.setCustomValidity('Scrivi prima il promemoria.');input.reportValidity();return}
+  const base=form?{date:form.elements.date.value,time:form.elements.time.value,notes:form.elements.notes.value,high:form.elements.priority.value==='high'}:{date:today,time:'',notes:'',high:false};
+  const result=polish(raw,base);
+  const changed=['date','time','notes','high'].some(k=>base[k]!==result[k])||raw!==result.title;
+  const when=result.date?[today,shift(1),shift(-1)].includes(result.date)?`${shortDate(result.date)} · ${fmt(result.date,{day:'numeric',month:'long'})}`:fmt(result.date,{day:'numeric',month:'long',year:'numeric'}):'Data da scegliere';
+  review.innerHTML=`<div class="dialogHead row between"><h2 id="reviewTitle" class="row">${icon('magic','purple')}Migliora frase</h2><button class="iconbtn" type="button" data-act="keepText" aria-label="Chiudi">${icon('close')}</button></div>
+    <div class="dialogBody">
+      <p class="reviewLabel">La tua frase</p><p class="reviewText">${esc(raw)}</p>
+      <section class="suggestion"><p class="reviewLabel row">${icon('magic')}${changed?'Suggerimento':'Nessuna modifica proposta'}</p>
+        <p class="reviewText">${esc(result.title)}</p>
+        <div class="meta"><span class="row">${icon('calendar')}${esc(when)}</span>${result.time?`<span class="row">${icon('time')}${esc(result.time)}</span>`:''}${result.high?`<span class="row">${icon('flag')}Priorità alta</span>`:''}</div>
+        ${result.notes?`<p class="notes"><b>Note:</b> ${esc(result.notes)}</p>`:''}
+      </section>
+      <p class="hint">${esc(result.warning)} Simulazione locale. ${changed?'Potrai modificare i dettagli prima di salvare.':'Il testo resta invariato.'}</p>
+      <div class="actions"><button class="btn" type="button" data-act="keepText">Mantieni originale</button>${changed?'<button class="btn primary" id="useText" type="button">Usa suggerimento</button>':''}</div>
+    </div>`;
+  if(changed)$('#useText').onclick=()=>{
+    review.close();
+    if(form){
+      for(const k of ['title','date','time','notes'])form.elements[k].value=result[k];
+      form.elements.priority.value=result.high?'high':'normal';
+      input.focus();
+    }else{
+      const {warning,...proposal}=result;
+      compose=raw;edit(proposal,'proposal',warning);
+    }
+  };
+  review.showModal();
 }
 function respond(text){
   const normalized=normalize(text).trim().replace(/[?!.]+$/,'');
@@ -631,7 +733,7 @@ function respond(text){
 }
 function refreshDay(){
   const now=iso(new Date());
-  if(now!==today&&!modal.open){today=now;selected=today;render()}
+  if(now!==today&&!modal.open&&!review.open){today=now;selected=today;render()}
 }
 window.addEventListener('focus',refreshDay);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
@@ -689,7 +791,9 @@ document.addEventListener('click',e=>{
     case 'close':closeDialog();break;
     case 'back':if(dialogKind==='edit')edit(draft,'edit');else closeDialog();break;
     case 'ask':respond(val==='first'?'Da dove inizio?':'E domani?');break;
-    case 'example':compose='Ricordami di chiamare Mario domani alle 10';$('#composer textarea').value=compose;$('#composer textarea').focus();break;
+    case 'example':compose=dictatedExample;$('#composer textarea').value=compose;$('#composer textarea').focus();break;
+    case 'improve':reviewText();break;
+    case 'keepText':review.close();break;
     case 'clearChat':messages=[];render();announce('Riepilogo aggiornato');break;
     case 'feedback':feedbackDialog();break;
     case 'reset':dialogKind='reset';confirmAction('Ripristinare la demo?','Le tue modifiche in questo browser verranno eliminate. Torneranno il nome David, la vista Ibrida e le attività di esempio.','confirmReset','Ripristina');break;
